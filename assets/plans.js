@@ -29,7 +29,7 @@ function draw(){
   $('bar').classList.toggle('on',!no&&!seen);$('ask').disabled=no}
 let seen=false;
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting;$('bar').classList.toggle('on',!seen&&calc().l.length>0)}).observe($('sum'));
-const PAIR=[['v1','v2'],['s1','s2','s3']];
+const PAIR=[['v1','v2','v3'],['s1','s2','s3']];
 $('cf').addEventListener('change',e=>{const i=e.target;if(i.name==='term'){term=+i.value}else if(i.name==='shop')shop=i.value;else if(i.checked){PAIR.filter(g=>g.includes(i.value)).flat().forEach(k=>on.delete(k));on.add(i.value)}else on.delete(i.value);draw()});
 $('cf').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.dataset.k;qty[k]=Math.min(99,Math.max(0,(qty[k]||0)+ +b.dataset.d));draw()});
 $('cf').addEventListener('submit',e=>e.preventDefault());
