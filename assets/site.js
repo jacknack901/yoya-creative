@@ -8,7 +8,7 @@ if(mb){const set=o=>{nav.classList.toggle('on',o);mb.setAttribute('aria-expanded
   nav.addEventListener('click',e=>e.target.closest('a')&&set(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('on')){set(false);mb.focus()}})}
 /* 本機縮圖先出現，再換成較清楚的線上版本；線上版本失效時保留本機縮圖 */
-const up=i=>{const n=new Image();n.referrerPolicy='no-referrer';n.onload=()=>{if(n.naturalWidth>200)i.src=n.src};n.src=i.dataset.hi};
+const up=i=>{const n=new Image();n.referrerPolicy='no-referrer';n.onload=()=>{if(n.naturalWidth>200)i.src=n.src;else if(/maxres/.test(n.src))n.src=n.src.replace('maxres','hq')};n.src=i.dataset.hi};
 if('IntersectionObserver'in window){const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){up(e.target);o.unobserve(e.target)}}),{rootMargin:'200px'});$$('img[data-hi]').forEach(i=>o.observe(i))}
 /* 作品視窗 */
 const dl=$('#dlg');let back;
