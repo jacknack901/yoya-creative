@@ -37,7 +37,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-try]');if(!b)return;b.dataset.try.split(',').forEach(k=>qty[k]=Math.max(1,qty[k]||0));draw();$('calc').scrollIntoView()});
 $('clr').onclick=()=>{shop='none';on.clear();for(const k in qty)delete qty[k];draw()};
 
-const text=()=>{const r=calc(),v=i=>$(i).value.trim();return['【又夜整合行銷 詢價單】','稱呼：'+v('f1'),'Email：'+v('f2'),'LINE ID：'+(v('f3')||'未填'),'電話：'+(v('f4')||'未填'),'需要發票：'+($('f6').checked?'是':'否'),'',...(r.l.length?['選擇項目：',...r.l.map(x=>'・'+x),'','一次費用：'+n(r.a),'付款方式：'+(r.N>1?`預繳${r.name}，每期 ${n(r.per)}`:'月繳'),'每月費用（原價）：'+n(r.b),'第一年合計：'+n(r.y)+'（未稅，實際以報價單為準）']:['選擇項目：還沒決定，想先聊聊']),'','需求說明：'+(v('f5')||'未填')].join('\n')};
+const need=()=>[...document.querySelectorAll('#need input:checked')];
+const text=()=>{const r=calc(),v=i=>$(i).value.trim();return['【又夜整合行銷 詢價單】','稱呼：'+v('f1'),'Email：'+v('f2'),'LINE ID：'+(v('f3')||'未填'),'電話：'+(v('f4')||'未填'),'需要發票：'+($('f6').checked?'是':'否'),'',...(r.l.length?['選擇項目：',...r.l.map(x=>'・'+x),'','一次費用：'+n(r.a),'付款方式：'+(r.N>1?`預繳${r.name}，每期 ${n(r.per)}`:'月繳'),'每月費用（原價）：'+n(r.b),'第一年合計：'+n(r.y)+'（未稅，實際以報價單為準）']:need().length?[]:['選擇項目：還沒決定，想先聊聊']),'',...(need().length?['專案服務（依需求報價）：'+need().map(x=>x.dataset.n).join('、'),'']:[]),'需求說明：'+(v('f5')||'未填')].join('\n')};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let k=false;try{k=document.execCommand('copy')}catch(_){}x.remove();return k}};
 const say=(t,bad)=>{const m=$('msg');m.textContent=t;m.classList.toggle('bad',!!bad)};
 const lib=()=>window.emailjs?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.append(s)});
@@ -51,5 +52,8 @@ $('ff').addEventListener('submit',async e=>{e.preventDefault();const b=$('send')
   b.disabled=false;b.textContent='送出詢價單'});
 $('ln').onclick=()=>{window.open(LINE,'_blank','noopener');copy(text()).then(k=>say(k?'詢價內容已複製。加入 LINE 後，在對話框貼上就可以。':'沒有複製成功，請截圖這一頁傳給我們。',!k))};
 $('ask').onclick=()=>$('send-form').scrollIntoView();
+/* 從服務頁過來：先勾好那一項 */
+const nk=new URLSearchParams(location.search).get('need'),nb=[...document.querySelectorAll('#need input')].find(x=>x.value===nk);
+if(nb){nb.checked=true;$('f5h').textContent='日期、地點、數量和預算，知道多少寫多少'}
 draw();
 })();
