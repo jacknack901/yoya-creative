@@ -64,6 +64,7 @@
 .nt2 .bt:not(.go){border-color:#fff;color:#fff}.nt2 .bt:not(.go):hover{background:#fff;color:var(--ink)}
 
 .home .sv{gap:56px 48px}.home .sv h3{padding-bottom:16px;border-bottom:4px solid var(--ink);font-size:24px}.home .sv a{color:var(--ink);text-decoration-thickness:3px;text-decoration-color:var(--teal);text-underline-offset:6px}.home .sv a:hover{color:var(--teal)}.home .sv li{padding:17px 0}.home .sv li b{font-size:19px}
+.cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}.cat li{display:flex;flex-direction:column;padding:26px 28px;border-radius:14px;background:#fff}.cat h3{font-size:25px}.cat h3 a{color:var(--ink);text-decoration:none}.cat h3 a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}.cat p{margin:10px 0 18px;line-height:1.95}.cat p a{color:var(--ink);text-decoration-color:var(--teal2);text-decoration-thickness:2px;text-underline-offset:5px}.cat p a:hover{color:var(--teal)}.cat b{margin-top:auto;font-size:19px;color:var(--teal)}
 .home .pn i{width:104px;height:104px;border:0;box-shadow:0 0 0 1px var(--line)}
 .st4{background:var(--deep);color:#fff}
 .home .fl li{border-color:var(--sun);border-width:4px;padding-top:20px}.home .fl b{font-size:26px}.home .fl span{color:#e4f1f0}
@@ -76,8 +77,9 @@
 .fin .bt{min-height:58px;font-size:18px}.fin .bt:not(.go){border-color:#fff;color:#fff}.fin .bt:not(.go):hover{background:#fff;color:var(--ink)}
 
 @media(min-width:1500px){.art{right:-250px}}
-@media(max-width:1020px){.pick3 a{min-height:560px}.home .sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.pick3 a{min-height:560px}.home .sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
+.cat{grid-template-columns:minmax(0,1fr);gap:10px}.cat li{padding:20px}.cat p{margin:6px 0 10px}
 .home .sv{grid-template-columns:minmax(0,1fr)}
 .h1 .w{display:block;min-height:0;padding-block:34px 0}.h1 .tx{width:auto}.h1 h1{font-size:min(12.4vw,60px)}
 .art{position:relative;top:auto;right:auto;width:118%;margin:26px 0 -40px -2%;transform:none}.art:before{transform:translate(-12px,14px)}.flow{gap:7px}.flow div{gap:7px}

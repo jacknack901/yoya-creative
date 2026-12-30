@@ -1,4 +1,4 @@
-/* 方案試算。價格只改 window.PLAN（plans.html 內），表格文字也要一起改 */
+/* 方案試算。價格只改 window.PLAN（build 產生），表格文字也要一起改 */
 (function(){
 'use strict';
 const P=window.PLAN,$=i=>document.getElementById(i),n=v=>'NT$'+v.toLocaleString('en-US'),LINE='https://lin.ee/afqcAp3';
@@ -55,5 +55,9 @@ $('ask').onclick=()=>$('send-form').scrollIntoView();
 /* 從服務頁過來：先勾好那一項 */
 const nk=new URLSearchParams(location.search).get('need'),nb=[...document.querySelectorAll('#need input')].find(x=>x.value===nk);
 if(nb){nb.checked=true;$('f5h').textContent='日期、地點、數量和預算，知道多少寫多少'}
+/* 從其他頁帶入選項：?set=商城,功能… 或 ?try=單次項目 */
+const pq=new URLSearchParams(location.search),st=(pq.get('set')||'').split(',').filter(Boolean),ty=(pq.get('try')||'').split(',').filter(k=>P.unit[k]);
+if(st.length){shop=P.shop[st[0]]?st[0]:'none';st.slice(1).forEach(k=>{if(P.feat[k]||P.month[k])on.add(k)})}
+ty.forEach(k=>qty[k]=1);if(ty.length)document.querySelector('.fo').open=true;
 draw();
 })();
