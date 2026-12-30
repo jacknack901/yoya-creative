@@ -174,3 +174,32 @@ body{font-size:16.5px}.hero .w,.shop,.ph .w.g,.two,.tb2,.sp{grid-template-column
 @media(max-width:400px){.cost b{font-size:21px}.cost div{padding:11px 12px}.hd .lg span small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.hd,.sn,.bar,.act{display:none}}
+
+/* 文字排版：放最後，統一全站 */
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+p,li,dd,small,.sub,summary span{text-wrap:pretty}
+h1,h2,h3,caption,.sub,.sh p,.ph p{text-wrap:balance}
+.sub{margin-top:14px;font-size:18px;line-height:1.75}
+.sub+*{margin-top:36px}
+.dl dd,.rs span,.fl span{line-height:1.75}
+.full h3+p{margin-top:8px;line-height:1.75}.full h3{font-size:23px}
+.cat p a{white-space:nowrap}
+.nts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px;margin-top:26px}
+.nts li{position:relative;padding-left:16px}.nts li:before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--teal)}.yl2 .nts li:before{background:var(--ink)}
+.fe .nts,.ml .nts{grid-template-columns:minmax(0,1fr)}
+.pt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pt caption{padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:22px;line-height:1.4}.pt caption small{margin-left:10px;font-size:15px;font-weight:400;color:var(--mute)}
+.pt th,.pt td{padding:15px 0}.pt td{padding-left:20px;font-size:18px}.pt th b{font-size:18px;line-height:1.5}.pt th small{margin-top:3px;line-height:1.65}
+.mist .pt,.yl2 .pt{background:none}.mist .pt th,.mist .pt td{border-color:#c5d4d1}
+.pt a{color:var(--ink);text-decoration-color:var(--teal2);text-decoration-thickness:2px;text-underline-offset:5px}.pt a:hover{color:var(--teal)}
+.fq summary{line-height:1.6}.fq p{max-width:44em;line-height:1.85}
+@media(max-width:760px){
+.sub{font-size:17px}.sub+*{margin-top:28px}.nts{grid-template-columns:minmax(0,1fr)}
+.pt,.pt caption,.pt tbody{display:block}.pt tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:15px 0;border-bottom:1px solid var(--line)}.mist .pt tbody tr{border-color:#c5d4d1}
+.pt tbody th{display:contents}.pt tbody th b{grid-area:1/1;font-weight:700;text-align:left}.pt tbody td{grid-area:1/2;padding:0;border:0;font-size:17px;line-height:1.6}.pt tbody th small{grid-area:2/1/3/3;margin:0;text-align:left}
+.ty li{gap:4px 16px}.ty em{line-height:1.6}
+}
+.cat p a wbr,.sn wbr,.bt wbr,.num wbr,.lk wbr{display:none}
+.si:not(.sc){position:relative;min-height:460px}.si:not(.sc) img{position:absolute;inset:0;height:100%}.si.mkh img{object-position:50% 8%}
+@media(max-width:760px){.si:not(.sc){min-height:0;height:320px}}
+.ml h3+p{margin-top:8px}

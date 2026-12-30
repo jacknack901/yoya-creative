@@ -36,6 +36,9 @@
 .pick3 a:nth-child(3){background:#f3b9bb}
 .pick3 a:nth-child(2) .i img{inset:0 auto auto 50%;width:min(270px,70%);height:auto;margin-left:calc(min(270px,70%)/-2);border:9px solid var(--ink);border-radius:36px;transform:translateY(6px)}
 .pick3 a:nth-child(2):hover .i img{transform:translateY(-14px)}
+.pick3 .vt img{inset:6px auto auto 50%;width:min(270px,70%);height:auto;aspect-ratio:9/17;margin-left:calc(min(270px,70%)/-2);object-position:47% 0;border:9px solid #fff;border-radius:36px}
+.pick3 .vt:after{content:"";position:absolute;left:50%;top:210px;width:62px;height:66px;margin-left:-26px;background:var(--sun);clip-path:url(#tri)}
+.pick3 a:hover .vt img{transform:translateY(-10px)}
 .gal [data-yt] span:before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;background:var(--sun);clip-path:url(#tri)}
 
 .gl{background:#fff}
